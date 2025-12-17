@@ -1,0 +1,11 @@
+[project]
+name = "mcp-server-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1.2",
+    "mcp[cli]>=1.24.0",
+    "playwright>=1.57.0",
+]

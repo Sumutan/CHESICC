@@ -1,14 +1,15 @@
+# 需求文档
+## 需求1（已完成）：
+### 需求描述
 我想通过学信网在线验证码验证学籍信息。
 
-我发出一个请求（https://www.chsi.com.cn/xlcx/bg.do?vcode=AUKMMQFR937Z56UD&srcid=bgcx）后，
-浏览器将会返回在线验证报告。其中“vcode=AUKMMQFR937Z56UD”是验证码参数。基于此特性，我想实现一个验证码验证器。请为我尝试实现，输入为验证码，输出为浏览器返回的验证报告。
+我发出一个请求（https://www.chsi.com.cn/xlcx/bg.do?vcode=AUXXXXXXXXXXXXUD&srcid=bgcx）后，浏览器将会返回在线验证报告。其中“vcode=AUXXXXXXXXXXXXUD”是验证码参数。基于此特性，我想实现一个验证码验证器。请为我尝试实现，输入为验证码，输出为浏览器返回的验证报告。
 
 请在子文件夹中保存浏览器返回内容，方便我检查中间过程正确。
 
-
-
 基于以下线索进行实现，注意该网站具有反爬虫机制，需要在请求中包含以下cookie。
 
+```
 import requests
 
 cookies = {
@@ -53,8 +54,19 @@ headers = {
 }
 
 params = {
-    'vcode': 'AUKMMQFR937Z56UD',
+    'vcode': 'AUXXXXXXXXXXXXUD',
     'srcid': 'bgcx',
 }
 
 response = requests.post('https://www.chsi.com.cn/xlcx/bg.do', params=params, cookies=cookies, headers=headers)
+```
+
+### 状态
+    已完成,于 http_service.py中实现.
+
+## 需求2：
+### 需求描述
+将需求 1 中实现的验证码验证器封装为一个 MCP 服务，输入为验证码，输出为验证报告。
+### 状态
+    已完成，于 mcp_service_FastMCP.py中实现。
+    测试：npx -y @modelcontextprotocol/inspector@0.13
